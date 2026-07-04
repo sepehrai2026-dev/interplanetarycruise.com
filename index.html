@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interplanetary Cruise — Voyages Beyond Earth Orbit</title>
+<meta name="description" content="The editorial home for deep space travel. Mars voyages, asteroid belt tours, Jupiter flybys, and the cruise lines planning to take humanity to the outer planets.">
+<meta name="keywords" content="interplanetary cruise, Mars voyage, space cruise, asteroid belt tour, Jupiter flyby, deep space travel">
+<meta property="og:title" content="Interplanetary Cruise — Voyages Beyond Earth Orbit">
+<meta property="og:description" content="The editorial home for deep space travel. Mars voyages, asteroid belt tours, Jupiter flybys, and the cruise lines planning to take humanity to the outer planets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://interplanetarycruise.com">
+<link rel="canonical" href="https://interplanetarycruise.com">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --site-accent:{{site.accentColor}};
+  --accent:{{site.accentColor}};
+  --accent-light:{{site.accentLight}};
+  --accent-dark:{{site.accentDark}};
+  --bg:#0a0a0a;
+  --bg-card:#111111;
+  --bg-alt:#0e0e0e;
+  --text:#e8e8e8;
+  --text-secondary:#a0a0a0;
+  --text-muted:#666666;
+  --border:#1e1e1e;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* --- Hide emoji placeholders --- */
+.nav-logo-icon,
+.story-icon{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+/* --- Nav --- */
+.nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:100;
+  background:rgba(10,10,10,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:1.25rem 2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.nav-logo{
+  color:var(--text);
+  text-decoration:none;
+  font-weight:800;
+  font-size:1.1rem;
+  letter-spacing:-0.02em;
+}
+
+.nav-links{
+  display:flex;
+  gap:2rem;
+}
+
+.nav-links a{
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:0.8rem;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  transition:color 0.2s;
+}
+
+.nav-links a:hover{
+  color:var(--accent);
+}
+
+/* --- Hero --- */
+.hero{
+  padding:10rem 2rem 6rem;
+  border-bottom:1px solid var(--border);
+}
+
+.hero-inner{
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.hero-tagline{
+  font-size:0.75rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:var(--accent);
+  margin-bottom:1.5rem;
+}
+
+.hero-headline{
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-0.03em;
+  max-width:800px;
+  margin-bottom:1.5rem;
+}
+
+.hero-sub{
+  font-size:1.15rem;
+  color:var(--text-secondary);
+  max-width:550px;
+  line-height:1.7;
+}
+
+.hero-rule{
+  width:60px;
+  height:2px;
+  background:var(--accent);
+  margin-top:3rem;
+}
+
+/* --- Sections --- */
+.section-header{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 2rem;
+}
+
+.section-title{
+  font-size:0.8rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:var(--text-muted);
+}
+
+.section-rule{
+  width:40px;
+  height:2px;
+  background:var(--accent);
+  margin-top:1rem;
+}
+
+/* --- Stories --- */
+.stories{
+  padding:5rem 0;
+  border-bottom:1px solid var(--border);
+}
+
+.story-grid{
+  max-width:1100px;
+  margin:3rem auto 0;
+  padding:0 2rem;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+}
+
+.story-card{
+  background:var(--bg-card);
+  overflow:hidden;
+  transition:background 0.25s;
+}
+
+.story-card:hover{
+  background:#161616;
+}
+
+.story-banner{
+  height:4px;
+  position:relative;
+}
+
+.story-body{
+  padding:2rem 1.75rem 2.25rem;
+}
+
+.story-tag{
+  display:inline-block;
+  font-size:0.65rem;
+  font-weight:700;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  margin-bottom:0.75rem;
+}
+
+.story-title{
+  font-size:1.1rem;
+  font-weight:800;
+  line-height:1.3;
+  letter-spacing:-0.01em;
+  margin-bottom:0.75rem;
+}
+
+.story-excerpt{
+  font-size:0.88rem;
+  color:var(--text-secondary);
+  line-height:1.65;
+  margin-bottom:1.25rem;
+}
+
+.story-meta{
+  font-size:0.72rem;
+  color:var(--text-muted);
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+
+/* --- About --- */
+.about{
+  padding:5rem 2rem;
+  border-bottom:1px solid var(--border);
+}
+
+.about-inner{
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.about-content{
+  max-width:650px;
+  margin-top:2.5rem;
+  font-size:1rem;
+  color:var(--text-secondary);
+  line-height:1.8;
+}
+
+.about-content h3{
+  color:var(--text);
+  font-size:1.15rem;
+  font-weight:800;
+  margin:2rem 0 0.75rem;
+  letter-spacing:-0.01em;
+}
+
+.about-content p{
+  margin-bottom:1.25rem;
+}
+
+.about-content a{
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+  transition:border-color 0.2s;
+}
+
+.about-content a:hover{
+  border-bottom-color:var(--accent);
+}
+
+/* --- Newsletter --- */
+.newsletter{
+  padding:5rem 2rem;
+  border-bottom:1px solid var(--border);
+}
+
+.newsletter-inner{
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.nl-title{
+  font-size:1.6rem;
+  font-weight:900;
+  letter-spacing:-0.02em;
+  margin-bottom:0.75rem;
+}
+
+.nl-sub{
+  color:var(--text-secondary);
+  font-size:0.95rem;
+  margin-bottom:2rem;
+  max-width:450px;
+  line-height:1.6;
+}
+
+.nl-form{
+  display:flex;
+  gap:0;
+  max-width:440px;
+}
+
+.nl-form input{
+  flex:1;
+  padding:0.85rem 1rem;
+  border:1px solid var(--border);
+  border-right:none;
+  border-radius:0;
+  font-size:0.9rem;
+  background:var(--bg-card);
+  color:var(--text);
+  font-family:inherit;
+  outline:none;
+  transition:border-color 0.2s;
+}
+
+.nl-form input:focus{
+  border-color:var(--accent);
+}
+
+.nl-form button{
+  padding:0.85rem 1.75rem;
+  background:var(--accent);
+  color:#fff;
+  border:1px solid var(--accent);
+  border-radius:0;
+  font-weight:700;
+  font-size:0.8rem;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  cursor:pointer;
+  transition:background 0.2s;
+  white-space:nowrap;
+  font-family:inherit;
+}
+
+.nl-form button:hover{
+  background:var(--accent-dark);
+  border-color:var(--accent-dark);
+}
+
+/* --- Footer --- */
+.footer{
+  padding:3rem 2rem;
+}
+
+.footer-inner{
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:2rem;
+  border-bottom:1px solid var(--border);
+}
+
+.footer-logo{
+  font-weight:800;
+  font-size:1rem;
+  letter-spacing:-0.02em;
+}
+
+.footer-link{
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:0.8rem;
+  letter-spacing:0.03em;
+  transition:color 0.2s;
+}
+
+.footer-link:hover{
+  color:var(--accent);
+}
+
+.footer-bottom{
+  padding-top:1.5rem;
+}
+
+.footer-bottom p{
+  font-size:0.72rem;
+  color:var(--text-muted);
+  line-height:1.6;
+}
+
+/* --- Responsive --- */
+@media(max-width:900px){
+  .story-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .hero{
+    padding:8rem 1.25rem 4rem;
+  }
+
+  .nav-inner{
+    padding:1rem 1.25rem;
+  }
+
+  .nav-links{
+    gap:1.25rem;
+  }
+
+  .nav-links a{
+    font-size:0.72rem;
+  }
+
+  .story-grid{
+    grid-template-columns:1fr;
+    padding:0 1.25rem;
+  }
+
+  .stories{
+    padding:4rem 0;
+  }
+
+  .section-header{
+    padding:0 1.25rem;
+  }
+
+  .about{
+    padding:4rem 1.25rem;
+  }
+
+  .newsletter{
+    padding:4rem 1.25rem;
+  }
+
+  .nl-form{
+    flex-direction:column;
+  }
+
+  .nl-form input{
+    border-right:1px solid var(--border);
+    border-bottom:none;
+  }
+
+  .nl-form input:focus{
+    border-color:var(--accent);
+  }
+
+  .footer{
+    padding:2.5rem 1.25rem;
+  }
+
+  .footer-top{
+    flex-direction:column;
+    gap:1rem;
+    text-align:center;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo"><span class="nav-logo-icon" aria-hidden="true">☄️</span>Interplanetary Cruise</a>
+    <div class="nav-links">
+      <a href="#stories">Stories</a>
+      <a href="#about">About</a>
+      <a href="#newsletter">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tagline">DEEP SPACE VOYAGES</div>
+    <h1 class="hero-headline">Cruise the Solar System</h1>
+    <p class="hero-sub">Mars is just the first port of call. We cover the ships, the routes, and the visionaries building cruise lines for the interplanetary age.</p>
+    <div class="hero-rule"></div>
+  </div>
+</header>
+
+<main>
+  <section class="stories" id="stories">
+    <div class="section-header">
+      <h2 class="section-title">Voyage Reports</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="story-grid">
+      <div class="story-card">
+  <div class="story-banner" style="background:linear-gradient(135deg, #431407 0%, #7c2d12 50%, #ea580c 100%)"><span class="story-icon" aria-hidden="true">🟠</span></div>
+  <div class="story-body">
+    <span class="story-tag">Mars Voyages</span>
+    <div class="story-title">The 7-Month Mars Cruise: What Life Aboard Will Actually Look Like</div>
+    <p class="story-excerpt">Forget cramped capsules. The latest Mars transit habitat designs feature gyms, gardens, and panoramic observation lounges. We toured the full-scale mockup.</p>
+    <span class="story-meta">10 min read · June 2026</span>
+  </div>
+</div>
+
+<div class="story-card">
+  <div class="story-banner" style="background:linear-gradient(135deg, #1c1917 0%, #44403c 50%, #78716c 100%)"><span class="story-icon" aria-hidden="true">☄️</span></div>
+  <div class="story-body">
+    <span class="story-tag">Asteroid Belt</span>
+    <div class="story-title">Asteroid Belt Tours: Mining Towns and Micro-Gravity Excursions</div>
+    <p class="story-excerpt">Several companies envision cruise routes through the asteroid belt, with shore excursions to mining outposts and close encounters with house-sized rocks.</p>
+    <span class="story-meta">7 min read · June 2026</span>
+  </div>
+</div>
+
+<div class="story-card">
+  <div class="story-banner" style="background:linear-gradient(135deg, #451a03 0%, #92400e 50%, #d97706 100%)"><span class="story-icon" aria-hidden="true">🪐</span></div>
+  <div class="story-body">
+    <span class="story-tag">Jupiter System</span>
+    <div class="story-title">Jupiter Flyby: The Grand Tour Route That Could Launch by 2040</div>
+    <p class="story-excerpt">A proposed 3-year cruise would slingshot past Jupiter, offering views of the Great Red Spot and close passes of Europa and Ganymede. Here is the flight plan.</p>
+    <span class="story-meta">8 min read · May 2026</span>
+  </div>
+</div>
+
+<div class="story-card">
+  <div class="story-banner" style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%)"><span class="story-icon" aria-hidden="true">🛠️</span></div>
+  <div class="story-body">
+    <span class="story-tag">Ship Design</span>
+    <div class="story-title">Nuclear Thermal Propulsion: The Engine That Makes Cruises Possible</div>
+    <p class="story-excerpt">Chemical rockets cannot sustain cruise-style travel. Nuclear thermal engines cut Mars transit to 3 months and open the outer solar system. We explain the technology.</p>
+    <span class="story-meta">6 min read · May 2026</span>
+  </div>
+</div>
+
+<div class="story-card">
+  <div class="story-banner" style="background:linear-gradient(135deg, #18181b 0%, #3f3f46 50%, #52525b 100%)"><span class="story-icon" aria-hidden="true">🌚</span></div>
+  <div class="story-body">
+    <span class="story-tag">Lunar Layovers</span>
+    <div class="story-title">The Moon as a Cruise Port: Refueling Stops and Surface Excursions</div>
+    <p class="story-excerpt">Most interplanetary routes will include a lunar layover for refueling and provisioning. We look at the Moon bases doubling as cruise terminals.</p>
+    <span class="story-meta">5 min read · April 2026</span>
+  </div>
+</div>
+
+<div class="story-card">
+  <div class="story-banner" style="background:linear-gradient(135deg, #4a1942 0%, #6b2149 50%, #c2185b 100%)"><span class="story-icon" aria-hidden="true">🎉</span></div>
+  <div class="story-body">
+    <span class="story-tag">Onboard Life</span>
+    <div class="story-title">Entertainment in Deep Space: How Cruise Lines Plan to Fill 7 Months</div>
+    <p class="story-excerpt">From virtual reality suites to hydroponic cooking classes and zero-G sports leagues, cruise designers are getting creative about keeping passengers happy between planets.</p>
+    <span class="story-meta">6 min read · April 2026</span>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <h2 class="section-title">About Interplanetary Cruise</h2>
+      <div class="section-rule"></div>
+      <div class="about-content"><h3>Beyond Low Earth Orbit</h3><p>Interplanetary Cruise covers the bold frontier of deep space travel. While orbital tourism grabs headlines today, the real revolution is in the ships and routes being designed to carry passengers between planets. We are here for the long haul, literally.</p><h3>The Cruise Line Model</h3><p>The future of interplanetary travel looks less like Apollo and more like Cunard. Multi-month voyages with onboard entertainment, observation decks, and ports of call at moons and asteroids. We track every company and concept making this vision real.</p><h3>Our Mission</h3><p>We believe humanity's greatest adventure is ahead of us. Interplanetary Cruise exists to document, analyze, and celebrate every step of the journey from Earth-bound species to solar system civilization.</p></div>
+    </div>
+  </section>
+
+  <section class="newsletter" id="newsletter">
+    <div class="newsletter-inner">
+      <h2 class="nl-title">Boarding Passes</h2>
+      <p class="nl-sub">Subscribe for deep space voyage updates, route announcements, and exclusive mission coverage.</p>
+      <form class="nl-form" id="nl-form">
+        <input type="email" placeholder="your@email.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-logo"><span class="nav-logo-icon" aria-hidden="true">☄️</span>Interplanetary Cruise</span>
+      <a href="https://sepehr.ai" class="footer-link" target="_blank" rel="noopener">sepehr.ai</a>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Interplanetary Cruise. All content is speculative editorial and entertainment. No interplanetary cruises are currently available for commercial booking.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const SITE_CONFIG = {"faqs":[{"q":"Are interplanetary cruises actually possible with current technology?","a":"The core technology exists in various stages of development. Nuclear thermal propulsion, life support systems, and radiation shielding are all being actively worked on. Most experts project the first crewed Mars transits in the 2030s, with cruise-style travel following in the 2040s."},{"q":"How long would a Mars cruise take?","a":"With current chemical propulsion, about 7-9 months each way. Nuclear thermal engines could reduce that to 3-4 months. Round trips including surface time would likely be 2-3 years total."},{"q":"What about radiation exposure during deep space travel?","a":"Radiation is the biggest health challenge for interplanetary travel. Current solutions include water-shielded crew quarters, magnetic deflection systems, and pharmaceutical countermeasures. Cruise ships would need robust shielding throughout the passenger areas."},{"q":"Will interplanetary cruises be affordable?","a":"Not initially. Early voyages will likely cost tens of millions of dollars per passenger. However, if the orbital tourism model is any guide, prices could drop significantly within a decade of commercial operations beginning."},{"q":"Can I book an interplanetary cruise right now?","a":"No. No company is currently accepting bookings for interplanetary travel. This publication tracks the companies and technologies working toward making it a reality. We will be the first to report when bookings open."}],"accentColor":"#ea580c","accentLight":"#fb923c","accentDark":"#c2410c","ctaText":""};
+// Newsletter form
+document.getElementById('nl-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('button');
+  const input = this.querySelector('input');
+  btn.textContent = 'Subscribed';
+  btn.style.background = '#22c55e';
+  btn.style.borderColor = '#22c55e';
+  input.value = '';
+  setTimeout(() => {
+    btn.textContent = 'Subscribe';
+    btn.style.background = '';
+    btn.style.borderColor = '';
+  }, 3000);
+});
+
+// Nav scroll effect
+(function() {
+  const nav = document.getElementById('nav');
+  let ticking = false;
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        if (window.scrollY > 40) {
+          nav.style.borderBottomColor = 'rgba(255,255,255,0.06)';
+        } else {
+          nav.style.borderBottomColor = '';
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+})();
+
+// Intersection observer for fade-in
+(function() {
+  const sections = document.querySelectorAll('.stories, .about, .newsletter');
+  sections.forEach(function(s) { s.style.opacity = '0'; s.style.transform = 'translateY(20px)'; s.style.transition = 'opacity 0.6s ease, transform 0.6s ease'; });
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(function(s) { observer.observe(s); });
+})();
+
+
+</script>
+</body>
+</html>
